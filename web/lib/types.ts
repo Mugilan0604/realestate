@@ -7,7 +7,7 @@ export interface Property {
   id: number; title: string; description: string; city_id: number; locality: string; address: string;
   price: number; listing: "sale" | "rent"; property_type: PropertyType; category: "residential" | "commercial";
   bedrooms: number; bathrooms: number; built_up_area: number; amenities: string[];
-  availability_status: Availability; is_published: boolean; images: string[]; created_at: string;
+  availability_status: Availability; is_published: boolean; images: string[]; videos?: string[]; created_at: string;
 }
 export type EnquiryStatus = "new" | "contacted" | "closed";
 export interface Enquiry {

@@ -1,5 +1,7 @@
 import type { City, Enquiry, Property, PropertyType } from "./types";
 
+const SAMPLE_VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"; // placeholder walkthrough
+
 export const seedCities: City[] = [
   { id: 1, name: "Mumbai", slug: "mumbai", is_active: true, intro_text: "India's financial capital — sea-facing apartments, premium towers and thriving commercial hubs." },
   { id: 2, name: "Bengaluru", slug: "bengaluru", is_active: true, intro_text: "The Silicon Valley of India — tech-corridor homes, gated villas and fast-growing neighbourhoods." },
@@ -37,6 +39,7 @@ for (const c of seedCities) {
       bedrooms: beds, bathrooms: beds ? Math.max(1, beds - (beds > 2 ? 0 : 1) + 1) : 1, built_up_area: area,
       amenities: amenityPool.slice(i % 3, (i % 3) + 4), availability_status: id % 11 === 0 ? "sold" : "available",
       is_published: true, images: [1, 2, 3].map((n) => `https://picsum.photos/seed/re${id}-${n}/800/560`),
+      videos: i % 3 === 0 ? [SAMPLE_VIDEO] : [],
       created_at: new Date(2026, 10, 1 + (id % 28)).toISOString(),
     });
     id++;

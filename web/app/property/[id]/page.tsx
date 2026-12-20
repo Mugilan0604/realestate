@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { inr, useCities, useProperties } from "@/lib/store";
 import EnquiryForm from "@/components/EnquiryForm";
+import MediaSections from "@/components/MediaSections";
 
 export default function PropertyPage() {
   const { id } = useParams<{ id: string }>();
@@ -32,7 +33,8 @@ export default function PropertyPage() {
           <p className="mt-2 text-slate-600">{p.description}</p>
           <h2 className="mt-6 text-lg font-semibold">Amenities</h2>
           <div className="mt-2 flex flex-wrap gap-2">{p.amenities.map((a) => <span key={a} className="rounded-full bg-brand-50 px-3 py-1 text-sm text-brand-700">{a}</span>)}</div>
-          <h2 className="mt-6 text-lg font-semibold">Location</h2>
+          <MediaSections p={p} />
+          <h2 className="mt-8 text-lg font-semibold">Location</h2>
           <iframe title="Map" className="mt-2 h-64 w-full rounded-xl border" loading="lazy"
             src={`https://www.google.com/maps?q=${encodeURIComponent(p.locality + ", " + (city?.name ?? ""))}&output=embed`} />
         </div>

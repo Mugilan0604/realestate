@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { auth } from "@/lib/store";
 
-const nav = [["/admin/dashboard", "📊 Dashboard"], ["/admin/properties", "🏠 Properties"], ["/admin/enquiries", "📨 Enquiries"], ["/admin/cities", "🌆 Cities"]];
+const nav = [["/admin/dashboard", "📊 Dashboard"], ["/admin/properties", "🏠 Properties"], ["/admin/media", "🎞️ Photos & Videos"], ["/admin/enquiries", "📨 Enquiries"], ["/admin/cities", "🌆 Cities"]];
 export default function AdminShell({ title, children }: { title: string; children: React.ReactNode }) {
   const path = usePathname(); const router = useRouter(); const [ok, setOk] = useState(false);
   useEffect(() => { if (!auth.isIn()) router.replace("/admin/login"); else setOk(true); }, [router]);
